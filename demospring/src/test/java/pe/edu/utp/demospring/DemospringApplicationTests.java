@@ -22,18 +22,24 @@ class DemospringApplicationTests {
    @Autowired  
    MockMvc mockMvc;
 
-   @Test  public void testSumar() throws Exception {
-      URI uri = new URI("/sumar?op1=2&op2=3");
-
+   @Test  
+   public void testSumar() throws Exception {
+		System.out.println("Ejecutando test sumar");
+	  URI uri = new URI("/sumar?op1=2&op2=3");
       MockHttpServletRequestBuilder req =       
           MockMvcRequestBuilders.get(uri).accept(MediaType.APPLICATION_JSON);
-
       MvcResult result = mockMvc.perform(req).andReturn();
-	
-	  // Imprimimos en consola para verificar el funcionamiento de showStandardStreams
-      System.out.println(">>> ¡PROBANDO EL ENDPOINT DE SUMA EXITOSAMENTE! Resultado: " + result.getResponse().getContentAsString());
-
       assertEquals(HttpStatus.OK.value(), result.getResponse().getStatus());
       assertEquals("5", result.getResponse().getContentAsString());
+   }
+
+      @Test  
+   public void testBuscarProductoNoEncontrado() throws Exception {
+		System.out.println("Ejecutando testBuscarProductoNoEncontrado");
+	  URI uri = new URI("/producto/buscarPorNombre/aaa");
+      MockHttpServletRequestBuilder req =       
+          MockMvcRequestBuilders.get(uri).accept(MediaType.APPLICATION_JSON);
+      MvcResult result = mockMvc.perform(req).andReturn();
+      assertEquals(HttpStatus.NOT_FOUND.value(), result.getResponse().getStatus());
    }
 }
